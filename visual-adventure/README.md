@@ -55,6 +55,7 @@ Llegó a estar publicado en Google Play Store bajo el paquete `taos.timedestiny`
 
 ## 📦 Recursos y Código Fuente
 
+* **APK Demo (Android)**: [`./Apk Demo/VisualAdventureFinal.apk`](./Apk%20Demo/VisualAdventureFinal.apk)
 * **Código Fuente Completo**: [`./VisualAdventure Source Code/`](./VisualAdventure%20Source%20Code/)
 * **Galería Completa de Capturas**: [`./Screenshot/`](./Screenshot/)
 
