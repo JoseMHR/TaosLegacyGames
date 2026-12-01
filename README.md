@@ -29,8 +29,8 @@
 | **2015** | **[Random](./random/)**                     | Apache Cordova / PhoneGap       | Juego experimental híbrido desarrollado con tecnologías web empaquetadas para Android.                                                                     |      [APK Demo](./random/Apk%20Demo/aleatorio.apk)       |
 | **2015** | **[Visual Adventure](./visual-adventure/)** | Android Nativo (Java)           | Motor propio para novelas visuales y aventuras conversacionales: gestión de inventario, mapa de localizaciones, sistema de actores y diálogos ramificados. |      [Screenshots](./visual-adventure/Screenshot/)       |
 | **2016** | **[VikingRitual](./viking-ritual/)**        | Unity 5 (C# / 3D)               | Proyecto 3D desarrollado en una Game Jam (Global Game Jam 2016). Modelos 3D, controladores de animación y mecánicas temáticas vikingas.                    |             [Código Unity](./viking-ritual/)             |
-| **2025** | **[Esferas FPS](./esferas-fps/)**           | Godot 4 (3D / Touch)            | Prototipo 3D en primera persona ambientado en la Saga Lázaro con habilidades, energía y controles táctiles para móvil.                                   |         [Código Godot](./esferas-fps/README.md)          |
-| **2025** | **[Juego de Gestión](./juego-gestion/)**    | Godot 4 (2D / TileMap)          | Prototipo 2D de construcción y gestión de aldea con economía de recursos, edificios, caminos y purificación del terreno.                                  |        [Código Godot](./juego-gestion/README.md)         |
+| **2019** | **[Juego de Gestión](./juego-gestion/)**    | Godot 4.x (2D / TileMap)        | Prototipo 2D de construcción y gestión de aldea (migrado a Godot 4.x), germen de Ecos de la Verdad en TaosGameMaker.                                  |        [Código Godot](./juego-gestion/README.md)         |
+| **2020** | **[Esferas FPS](./esferas-fps/)**           | Godot 4.x (3D / Touch)          | Prototipo 3D en primera persona de La Saga Lázaro (migrado a Godot 4.x) que evolucionó hacia Ecos de la Verdad en TaosGameMaker.                      |         [Código Godot](./esferas-fps/README.md)          |
 
 ---
 
