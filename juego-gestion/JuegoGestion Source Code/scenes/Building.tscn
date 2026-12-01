@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3 uid="uid://building_scene_uid_custom_123"]
+
+[ext_resource type="Texture2D" uid="uid://bj0mu74dv6g25" path="res://icon.svg" id="1_tex"]
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(64, 64)
+
+[node name="Building" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+visible = false
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = true
+texture = ExtResource("1_tex")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -11.5
+offset_right = 32.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "Building"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1")

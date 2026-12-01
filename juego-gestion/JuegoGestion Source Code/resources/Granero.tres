@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://d3k4l2m5n6o7p"]
+
+[ext_resource type="Script" uid="uid://bimogj0b8272c" path="res://scripts/BuildingData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tiles/granero.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+id = "granero"
+display_name = "Granero"
+texture = ExtResource("2_texture")
+wood_cost = 100
+population_required = 1
+type = "Trabajo"
+produces_resource = "None"
+production_amount = 0
+production_interval = 5.0

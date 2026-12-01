@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://e4l5m3n6o7p8q"]
+
+[ext_resource type="Script" uid="uid://bimogj0b8272c" path="res://scripts/BuildingData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tiles/granja.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+id = "granja"
+display_name = "Granja"
+texture = ExtResource("2_texture")
+wood_cost = 100
+population_required = 2
+type = "Trabajo"
+produces_resource = "food"
+production_amount = 10
+production_interval = 5.0

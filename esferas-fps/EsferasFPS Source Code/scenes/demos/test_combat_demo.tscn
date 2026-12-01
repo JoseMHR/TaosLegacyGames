@@ -1,0 +1,68 @@
+[gd_scene load_steps=12 format=3 uid="uid://test_combat_demo_uid"]
+
+[ext_resource type="Script" uid="uid://do736wmwqu4jb" path="res://scripts/players/first_person_player.gd" id="2_n74lh"]
+[ext_resource type="PackedScene" uid="uid://test_combat_stage_uid" path="res://scenes/demos/test_combat_stage.tscn" id="7_stage"]
+[ext_resource type="PackedScene" path="res://scenes/menus/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" uid="uid://cqjs0cyk36efd" path="res://scenes/ui/game_ui.tscn" id="9_game_ui"]
+[ext_resource type="PackedScene" uid="uid://b1mewrw4ii5ej" path="res://scenes/ui/combat_ui.tscn" id="10_combat"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vuemu"]
+sky_top_color = Color(0.361584, 0.562306, 0.817912, 1)
+sky_horizon_color = Color(0.255549, 0.565391, 0.815539, 1)
+ground_bottom_color = Color(0.128949, 0.368382, 0.554731, 1)
+ground_horizon_color = Color(0.255549, 0.565391, 0.815539, 1)
+
+[sub_resource type="Sky" id="Sky_cfiyk"]
+sky_material = SubResource("ProceduralSkyMaterial_vuemu")
+
+[sub_resource type="Environment" id="Environment_4ryma"]
+background_mode = 2
+sky = SubResource("Sky_cfiyk")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3h53c"]
+
+[node name="world" type="Node3D"]
+
+[node name="env" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env"]
+environment = SubResource("Environment_4ryma")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env"]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="objects" type="Node" parent="."]
+
+[node name="player" type="CharacterBody3D" parent="objects" node_paths=PackedStringArray("joystick_touch_pad")]
+script = ExtResource("2_n74lh")
+joystick_touch_pad = NodePath("../../ui/joystick_touch_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="objects/player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_3h53c")
+
+[node name="head" type="Node3D" parent="objects/player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="Camera3D" type="Camera3D" parent="objects/player/head"]
+
+[node name="stage" parent="." instance=ExtResource("7_stage")]
+
+[node name="ui" parent="." instance=ExtResource("9_game_ui")]
+
+[node name="CombatUI" parent="." instance=ExtResource("10_combat")]
+visible = false
+
+[node name="pause_menu" parent="." instance=ExtResource("8_pause")]
+
+[connection signal="pressed" from="ui/right_side_buttons/action_button_f" to="objects/player" method="shoot_f"]
+[connection signal="pressed" from="ui/right_side_buttons/action_button_q" to="objects/player" method="shoot_q"]
+[connection signal="pressed" from="ui/right_side_buttons/action_button_e" to="objects/player" method="shoot_e"]
+[connection signal="pressed" from="ui/right_side_buttons/action_button_r" to="objects/player" method="shoot_r"]
+[connection signal="pressed" from="ui/right_side_buttons/jump_button" to="objects/player" method="on_jump_button_pressed"]
+[connection signal="pressed" from="ui/character_buttons/button_s" to="objects/player" method="switch_to_sarah"]
+[connection signal="pressed" from="ui/character_buttons/button_t" to="objects/player" method="switch_to_taos"]
+[connection signal="pressed" from="ui/character_buttons/button_y" to="objects/player" method="switch_to_yui"]

@@ -1,0 +1,96 @@
+[gd_scene load_steps=3 format=3 uid="uid://pause_menu_uid"]
+
+[ext_resource type="Script" path="res://scripts/menus/pause_menu.gd" id="1_pause"]
+[ext_resource type="FontFile" uid="uid://ebrvfjajxb0j" path="res://assets/fonts/NewAmsterdam-Regular.ttf" id="2_font"]
+
+[node name="pause_menu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_pause")
+
+[node name="pause_panel" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="margin" type="MarginContainer" parent="pause_panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="vbox" type="VBoxContainer" parent="pause_panel/margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+
+[node name="title" type="Label" parent="pause_panel/margin/vbox"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 80
+text = "KEY_PAUSED"
+horizontal_alignment = 1
+
+[node name="resume_button" type="Button" parent="pause_panel/margin/vbox"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74558, 0.74558, 0.74558, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 50
+text = "KEY_RESUME"
+flat = true
+
+[node name="options_button" type="Button" parent="pause_panel/margin/vbox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74558, 0.74558, 0.74558, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 50
+text = "KEY_OPTIONS"
+flat = true
+
+[node name="language_container" type="HBoxContainer" parent="pause_panel/margin/vbox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="language_label" type="Label" parent="pause_panel/margin/vbox/language_container"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 35
+text = "KEY_LANGUAGE"
+
+[node name="english_button" type="Button" parent="pause_panel/margin/vbox/language_container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74558, 0.74558, 0.74558, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 35
+text = "KEY_ENGLISH"
+flat = true
+
+[node name="spanish_button" type="Button" parent="pause_panel/margin/vbox/language_container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74558, 0.74558, 0.74558, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 35
+text = "KEY_SPANISH"
+flat = true
+
+[node name="exit_button" type="Button" parent="pause_panel/margin/vbox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74558, 0.74558, 0.74558, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 50
+text = "KEY_EXIT_TO_MENU"
+flat = true

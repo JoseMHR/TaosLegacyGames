@@ -1,0 +1,243 @@
+[gd_scene load_steps=22 format=3 uid="uid://test_combat_stage_uid"]
+
+[ext_resource type="Script" path="res://scripts/objects/debug_platform.gd" id="1_debug"]
+[ext_resource type="PackedScene" uid="uid://test_enemy_sprite_uid" path="res://scenes/enemies/test_enemy_sprite.tscn" id="2_enemy"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/en_goblingSalvaje.png" id="3_goblin"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/en_robotMecanico.png" id="4_robot"]
+[ext_resource type="Texture2D" path="res://assets/enemigos/en_sombraOscura.png" id="5_shadow"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactable_npc.tscn" id="6_npc"]
+[ext_resource type="Texture2D" path="res://assets/npcs/npc_ejemplo.png" id="7_npc_tex"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_env")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="Material_Floor"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Floor"]
+material = SubResource("Material_Floor")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Floor"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="Material_Bridge"]
+albedo_color = Color(0.4, 0.4, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Bridge"]
+material = SubResource("Material_Bridge")
+size = Vector3(4, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Bridge"]
+size = Vector3(4, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="Material_Green"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_LightBlue"]
+albedo_color = Color(0.4, 0.8, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Blue"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_Yellow"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Platform"]
+size = Vector3(3, 0.2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_Platform"]
+size = Vector3(3, 0.2, 3)
+
+[node name="unified_test_stage" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CentralRoom" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="CentralRoom"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CentralRoom/Floor"]
+mesh = SubResource("BoxMesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralRoom/Floor"]
+shape = SubResource("BoxShape3D_Floor")
+
+[node name="DebugPlatforms" type="Node3D" parent="CentralRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="GreenPlatform" type="Area3D" parent="CentralRoom/DebugPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+script = ExtResource("1_debug")
+platform_type = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CentralRoom/DebugPlatforms/GreenPlatform"]
+material_override = SubResource("Material_Green")
+mesh = SubResource("BoxMesh_Platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralRoom/DebugPlatforms/GreenPlatform"]
+shape = SubResource("BoxShape3D_Platform")
+
+[node name="LightBluePlatform" type="Area3D" parent="CentralRoom/DebugPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+script = ExtResource("1_debug")
+platform_type = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CentralRoom/DebugPlatforms/LightBluePlatform"]
+material_override = SubResource("Material_LightBlue")
+mesh = SubResource("BoxMesh_Platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralRoom/DebugPlatforms/LightBluePlatform"]
+shape = SubResource("BoxShape3D_Platform")
+
+[node name="BluePlatform" type="Area3D" parent="CentralRoom/DebugPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+script = ExtResource("1_debug")
+platform_type = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CentralRoom/DebugPlatforms/BluePlatform"]
+material_override = SubResource("Material_Blue")
+mesh = SubResource("BoxMesh_Platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralRoom/DebugPlatforms/BluePlatform"]
+shape = SubResource("BoxShape3D_Platform")
+
+[node name="YellowPlatform" type="Area3D" parent="CentralRoom/DebugPlatforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+script = ExtResource("1_debug")
+platform_type = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CentralRoom/DebugPlatforms/YellowPlatform"]
+material_override = SubResource("Material_Yellow")
+mesh = SubResource("BoxMesh_Platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CentralRoom/DebugPlatforms/YellowPlatform"]
+shape = SubResource("BoxShape3D_Platform")
+
+[node name="Bridges" type="Node3D" parent="."]
+
+[node name="BridgeNorth" type="StaticBody3D" parent="Bridges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bridges/BridgeNorth"]
+mesh = SubResource("BoxMesh_Bridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridges/BridgeNorth"]
+shape = SubResource("BoxShape3D_Bridge")
+
+[node name="BridgeSouth" type="StaticBody3D" parent="Bridges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bridges/BridgeSouth"]
+mesh = SubResource("BoxMesh_Bridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridges/BridgeSouth"]
+shape = SubResource("BoxShape3D_Bridge")
+
+[node name="BridgeEast" type="StaticBody3D" parent="Bridges"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 15, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bridges/BridgeEast"]
+mesh = SubResource("BoxMesh_Bridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridges/BridgeEast"]
+shape = SubResource("BoxShape3D_Bridge")
+
+[node name="BridgeWest" type="StaticBody3D" parent="Bridges"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bridges/BridgeWest"]
+mesh = SubResource("BoxMesh_Bridge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bridges/BridgeWest"]
+shape = SubResource("BoxShape3D_Bridge")
+
+[node name="Rooms" type="Node3D" parent="."]
+
+[node name="RoomNorth" type="Node3D" parent="Rooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="Floor" type="StaticBody3D" parent="Rooms/RoomNorth"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/RoomNorth/Floor"]
+mesh = SubResource("BoxMesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/RoomNorth/Floor"]
+shape = SubResource("BoxShape3D_Floor")
+
+[node name="GoblinEnemy" parent="Rooms/RoomNorth" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Sprite3D" parent="Rooms/RoomNorth/GoblinEnemy" index="1"]
+texture = ExtResource("3_goblin")
+
+[node name="RoomSouth" type="Node3D" parent="Rooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="Floor" type="StaticBody3D" parent="Rooms/RoomSouth"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/RoomSouth/Floor"]
+mesh = SubResource("BoxMesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/RoomSouth/Floor"]
+shape = SubResource("BoxShape3D_Floor")
+
+[node name="RobotEnemy" parent="Rooms/RoomSouth" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Sprite3D" parent="Rooms/RoomSouth/RobotEnemy" index="1"]
+texture = ExtResource("4_robot")
+
+[node name="RoomEast" type="Node3D" parent="Rooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="Floor" type="StaticBody3D" parent="Rooms/RoomEast"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/RoomEast/Floor"]
+mesh = SubResource("BoxMesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/RoomEast/Floor"]
+shape = SubResource("BoxShape3D_Floor")
+
+[node name="ShadowEnemy" parent="Rooms/RoomEast" instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Sprite3D" parent="Rooms/RoomEast/ShadowEnemy" index="1"]
+texture = ExtResource("5_shadow")
+
+[node name="RoomWest" type="Node3D" parent="Rooms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+
+[node name="Floor" type="StaticBody3D" parent="Rooms/RoomWest"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/RoomWest/Floor"]
+mesh = SubResource("BoxMesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rooms/RoomWest/Floor"]
+shape = SubResource("BoxShape3D_Floor")
+
+[node name="NPC" parent="Rooms/RoomWest" instance=ExtResource("6_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+
+[node name="Sprite3D" parent="Rooms/RoomWest/NPC" index="2"]
+texture = ExtResource("7_npc_tex")
+
+[editable path="Rooms/RoomNorth/GoblinEnemy"]
+[editable path="Rooms/RoomSouth/RobotEnemy"]
+[editable path="Rooms/RoomEast/ShadowEnemy"]
+[editable path="Rooms/RoomWest/NPC"]

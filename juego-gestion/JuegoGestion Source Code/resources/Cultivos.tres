@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://c7v4k2r5j8x3m"]
+
+[ext_resource type="Script" uid="uid://bimogj0b8272c" path="res://scripts/BuildingData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tiles/cultivo.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+id = "cultivos"
+display_name = "Cultivos"
+texture = ExtResource("2_texture")
+wood_cost = 20
+population_required = 1
+type = "Trabajo"
+produces_resource = "food"
+production_amount = 5
+production_interval = 5.0

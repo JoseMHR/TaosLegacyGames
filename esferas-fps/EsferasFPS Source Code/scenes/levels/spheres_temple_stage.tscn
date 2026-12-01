@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://dgbuytbf4m43t"]
+
+[ext_resource type="Script" uid="uid://ddi5wuqq8cfh" path="res://scripts/objects/teleport_platform.gd" id="2_teleport"]
+[ext_resource type="Texture2D" uid="uid://cyds1nci6yoo5" path="res://assets/textures/grids/Purple/texture_07.png" id="3_7ega8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.15, 0.05, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teleport"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ega8"]
+albedo_texture = ExtResource("3_7ega8")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[node name="spheres_temple_stage" type="Node3D" unique_id=1652865087]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=925814942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1124020983]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1723529527]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=2042307208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="TeleporterAncients" type="StaticBody3D" parent="." unique_id=394218281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterAncients" unique_id=693501693]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterAncients" unique_id=944612580]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterAncients" unique_id=1828051182]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/temple_world.tscn"
+platform_name = "Templo Ancianos"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterAncients/teleport_area" unique_id=1380554868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterAncients" unique_id=1059511013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Templo Ancianos"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterStrength" type="StaticBody3D" parent="." unique_id=2034119128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterStrength" unique_id=1055899035]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterStrength" unique_id=311027439]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterStrength" unique_id=247726744]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/strength_world.tscn"
+platform_name = "Fuerza"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterStrength/teleport_area" unique_id=1777675826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterStrength" unique_id=2090209339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Fuerza"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterTime" type="StaticBody3D" parent="." unique_id=46255564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -11)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterTime" unique_id=2002276130]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTime" unique_id=1823425609]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterTime" unique_id=737763785]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/time_world.tscn"
+platform_name = "Tiempo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTime/teleport_area" unique_id=601793401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterTime" unique_id=24600619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Tiempo"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterIntelligence" type="StaticBody3D" parent="." unique_id=185451639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterIntelligence" unique_id=1746227366]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterIntelligence" unique_id=1853156265]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterIntelligence" unique_id=774998248]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/intelligence_world.tscn"
+platform_name = "Inteligencia"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterIntelligence/teleport_area" unique_id=650950802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterIntelligence" unique_id=223021542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Inteligencia"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterTruth" type="StaticBody3D" parent="." unique_id=1542257889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -22)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterTruth" unique_id=962777298]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTruth" unique_id=440163915]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterTruth" unique_id=1314403621]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/truth_world.tscn"
+platform_name = "Verdad"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTruth/teleport_area" unique_id=1804723387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterTruth" unique_id=1361373657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Verdad"
+font_size = 64
+outline_size = 8
+
+[node name="Structure" type="Node" parent="." unique_id=924826576]
+
+[node name="UpperFloor" type="CSGBox3D" parent="Structure" unique_id=1007782067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -20)
+use_collision = true
+size = Vector3(20, 1, 10)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="LedgeIntelligence" type="CSGBox3D" parent="Structure" unique_id=959674944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.5, -5)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="LedgeStrength" type="CSGBox3D" parent="Structure" unique_id=1904841662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.5, -5)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="LedgeTime" type="CSGBox3D" parent="Structure" unique_id=350714745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, -11)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Stairs" type="Node3D" parent="Structure" unique_id=583436841]
+
+[node name="Step1" type="CSGBox3D" parent="Structure/Stairs" unique_id=956787069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step2" type="CSGBox3D" parent="Structure/Stairs" unique_id=917360456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step3" type="CSGBox3D" parent="Structure/Stairs" unique_id=115208515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -9)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step4" type="CSGBox3D" parent="Structure/Stairs" unique_id=242517640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -11)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step5" type="CSGBox3D" parent="Structure/Stairs" unique_id=424210181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -13)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step6" type="CSGBox3D" parent="Structure/Stairs" unique_id=1725623910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -15)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")

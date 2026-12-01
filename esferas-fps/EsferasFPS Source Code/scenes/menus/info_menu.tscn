@@ -1,0 +1,254 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgx4cc3c45keo"]
+
+[ext_resource type="Script" uid="uid://dmx50egdnlu1x" path="res://scripts/menus/info_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0, 0, 0, 0.9)
+
+[node name="InfoMenu" type="Control" unique_id=1535484471]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Panel" type="Panel" parent="." unique_id=1085335312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1469632126]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1271189275]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=840969630]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "INFORMACIÓN"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1329305701]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Stats..."
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1136936657]
+layout_mode = 2
+
+[node name="CharactersContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=170107644]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="RowSarah" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Avatar" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowSarah"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Skills" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer/RowSarah"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SkillQ" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowSarah/Skills"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillR" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowSarah/Skills"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillF" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowSarah/Skills"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RowTaos" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Avatar" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowTaos"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Skills" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer/RowTaos"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SkillQ" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowTaos/Skills"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillR" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowTaos/Skills"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkillF" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowTaos/Skills"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RowYui" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Avatar" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActiveSlots" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SlotQ" type="TextureButton" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/ActiveSlots"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/ActiveSlots/SlotQ"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "1"
+horizontal_alignment = 2
+
+[node name="SlotF" type="TextureButton" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/ActiveSlots"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/ActiveSlots/SlotF"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "2"
+horizontal_alignment = 2
+
+[node name="SlotR" type="TextureRect" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/ActiveSlots"]
+modulate = Color(1, 1, 1, 0.3)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/ActiveSlots/SlotR"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "3"
+horizontal_alignment = 2
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui"]
+layout_mode = 2
+
+[node name="Pool" type="HBoxContainer" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Water" type="TextureButton" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/Pool"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Fire" type="TextureButton" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/Pool"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Wind" type="TextureButton" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/Pool"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Earth" type="TextureButton" parent="MarginContainer/VBoxContainer/CharactersContainer/RowYui/Pool"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CloseButton" type="Button" parent="." unique_id=465030399]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "X"
+
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

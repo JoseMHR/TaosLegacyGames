@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://c136or2dig2yh"]
+
+[ext_resource type="Script" uid="uid://bimogj0b8272c" path="res://scripts/BuildingData.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c62y6em6s8sr0" path="res://assets/tiles/ayuntamiento.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+id = "ayto"
+display_name = "Ayuntamiento"
+texture = ExtResource("2_texture")
+wood_cost = 0
+population_required = 0
+type = "Trabajo"

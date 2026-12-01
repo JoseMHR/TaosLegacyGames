@@ -1,0 +1,555 @@
+[gd_scene format=3 uid="uid://b1mewrw4ii5ej"]
+
+[ext_resource type="Script" uid="uid://bps0qmrjc67xn" path="res://scripts/ui/combat_ui.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7vwa3drbbup" path="res://assets/bg_images/bg_combatEx.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://bmqccxboyvfkx" path="res://assets/bg_images/bg_goCombat.png" id="3_trans"]
+[ext_resource type="Texture2D" uid="uid://coo2pggkma8ts" path="res://assets/skills/ac_cambio.png" id="4_cambio"]
+[ext_resource type="Texture2D" uid="uid://d4evwyp3vrxae" path="res://assets/skills/ac_esquiva.png" id="5_q"]
+[ext_resource type="Shader" uid="uid://bwvwka228fuh2" path="res://resources/shaders/circle_crop.gdshader" id="5_shader"]
+[ext_resource type="Texture2D" uid="uid://cn2q22h2mhygq" path="res://assets/skills/ac_habilidad.png" id="6_f"]
+[ext_resource type="Texture2D" uid="uid://djshrjqdakgvu" path="res://assets/skills/ac_puño.png" id="7_e"]
+[ext_resource type="Texture2D" uid="uid://bnosij5pvou5c" path="res://assets/avatar/av_sarah.png" id="10_sarah"]
+[ext_resource type="Texture2D" uid="uid://br8kw3p0ros1k" path="res://assets/avatar/av_taos.png" id="11_taos"]
+[ext_resource type="Texture2D" uid="uid://ebpakgq270b4" path="res://assets/avatar/av_yui.png" id="12_yui"]
+[ext_resource type="Texture2D" path="res://assets/skills_combat/ic_vida.png" id="13_health"]
+[ext_resource type="Texture2D" path="res://assets/skills_combat/ic_mana.png" id="14_mana"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.8, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_circle"]
+shader = ExtResource("5_shader")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_border_silver"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.75, 0.75, 0.75, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_health"]
+bg_color = Color(0, 0.7, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_mana"]
+bg_color = Color(0, 0, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+bg_color = Color(0.1, 0.1, 0.1, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_time"]
+bg_color = Color(1, 1, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Animation" id="Animation_enter"]
+resource_name = "enter_combat"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_comb"]
+_data = {
+&"enter_combat": SubResource("Animation_enter")
+}
+
+[node name="CombatUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EnemyContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnemyTexture" type="TextureRect" parent="EnemyContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyNameLabel" type="Label" parent="EnemyContainer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -65.0
+offset_bottom = -42.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "Enemigo Sombrio (Lv. 1)"
+horizontal_alignment = 1
+
+[node name="EnemyHealthBar" type="ProgressBar" parent="EnemyContainer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -40.0
+offset_bottom = -10.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="EnemyContainer/EnemyHealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyTurnBar" type="ProgressBar" parent="EnemyContainer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_time")
+value = 50.0
+show_percentage = false
+
+[node name="PlayerStats" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 120.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerStats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="PlayerPortrait" type="TextureButton" parent="PlayerStats/HBoxContainer"]
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("10_sarah")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Border" type="Panel" parent="PlayerStats/HBoxContainer/PlayerPortrait"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_border_silver")
+
+[node name="BarsContainer" type="VBoxContainer" parent="PlayerStats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="HealthRow" type="HBoxContainer" parent="PlayerStats/HBoxContainer/BarsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="PlayerStats/HBoxContainer/BarsContainer/HealthRow"]
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_health")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="PlayerStats/HBoxContainer/BarsContainer/HealthRow"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/fill = SubResource("StyleBoxFlat_player_health")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="PlayerStats/HBoxContainer/BarsContainer/HealthRow/PlayerHealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ManaRow" type="HBoxContainer" parent="PlayerStats/HBoxContainer/BarsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="PlayerStats/HBoxContainer/BarsContainer/ManaRow"]
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("14_mana")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerManaBar" type="ProgressBar" parent="PlayerStats/HBoxContainer/BarsContainer/ManaRow"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/fill = SubResource("StyleBoxFlat_player_mana")
+value = 100.0
+show_percentage = false
+
+[node name="ManaLabel" type="Label" parent="PlayerStats/HBoxContainer/BarsContainer/ManaRow/PlayerManaBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeRow" type="HBoxContainer" parent="PlayerStats/HBoxContainer/BarsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="Control" parent="PlayerStats/HBoxContainer/BarsContainer/TimeRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+
+[node name="PlayerTurnBar" type="ProgressBar" parent="PlayerStats/HBoxContainer/BarsContainer/TimeRow"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_time")
+value = 50.0
+show_percentage = false
+
+[node name="SwitchMenu" type="VBoxContainer" parent="PlayerStats"]
+visible = false
+layout_mode = 1
+offset_left = 10.0
+offset_top = 85.0
+offset_right = 60.0
+offset_bottom = 245.0
+
+[node name="BtnSarah" type="TextureButton" parent="PlayerStats/SwitchMenu"]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("10_sarah")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnTaos" type="TextureButton" parent="PlayerStats/SwitchMenu"]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("11_taos")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnYui" type="TextureButton" parent="PlayerStats/SwitchMenu"]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("12_yui")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CrossButtons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -246.0
+offset_top = -258.0
+offset_right = -26.0
+offset_bottom = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BtnTop" type="TextureButton" parent="CrossButtons"]
+material = SubResource("ShaderMaterial_circle")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 80.0
+grow_horizontal = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnLeft" type="TextureButton" parent="CrossButtons"]
+material = SubResource("ShaderMaterial_circle")
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnSwitch" type="TextureButton" parent="CrossButtons"]
+material = SubResource("ShaderMaterial_circle")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_cambio")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnRight" type="TextureButton" parent="CrossButtons"]
+material = SubResource("ShaderMaterial_circle")
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnBottom" type="TextureButton" parent="CrossButtons"]
+material = SubResource("ShaderMaterial_circle")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -80.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DialoguePanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -317.0
+offset_top = -135.0
+offset_right = 251.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="DialogueLabel" type="RichTextLabel" parent="DialoguePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 39.0
+offset_top = 14.0
+offset_right = 9.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "..."
+
+[node name="VictoryLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "VICTORIA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "HAS PERDIDO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransitionOverlay" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_trans")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_comb")
+}
+
+[connection signal="pressed" from="CrossButtons/BtnTop" to="." method="_on_btn_top_pressed"]
+[connection signal="pressed" from="CrossButtons/BtnLeft" to="." method="_on_btn_left_pressed"]
+[connection signal="pressed" from="CrossButtons/BtnRight" to="." method="_on_btn_right_pressed"]
+[connection signal="pressed" from="CrossButtons/BtnBottom" to="." method="_on_btn_bottom_pressed"]
+[connection signal="pressed" from="CrossButtons/BtnSwitch" to="." method="_on_btn_switch_pressed"]

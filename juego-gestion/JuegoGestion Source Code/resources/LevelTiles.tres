@@ -1,0 +1,145 @@
+[gd_resource type="TileSet" format=3 uid="uid://bew85wydxlwqe"]
+
+[ext_resource type="Texture2D" uid="uid://c62y6em6s8sr0" path="res://assets/tiles/ayuntamiento.png" id="Texture_Ayto"]
+[ext_resource type="Texture2D" uid="uid://cth1mdqyd0hpk" path="res://assets/tiles/casa.png" id="Texture_Casa"]
+[ext_resource type="Texture2D" uid="uid://b0w70ard8hgkl" path="res://assets/tiles/corral.png" id="Texture_Corral"]
+[ext_resource type="Texture2D" uid="uid://b0mv6lv46b3ay" path="res://assets/tiles/cultivo.png" id="Texture_Cultivo"]
+[ext_resource type="Texture2D" uid="uid://b584611w55ko4" path="res://assets/tiles/deep_water.png" id="Texture_DeepWater"]
+[ext_resource type="Texture2D" uid="uid://bavctuvwss6jn" path="res://assets/tiles/fog_explored.png" id="Texture_FogExplored"]
+[ext_resource type="Texture2D" uid="uid://bpblfcfhr7fni" path="res://assets/tiles/gold.png" id="Texture_Gold"]
+[ext_resource type="Texture2D" uid="uid://benhb0jaht62e" path="res://assets/tiles/granero.png" id="Texture_Granero"]
+[ext_resource type="Texture2D" uid="uid://bw4bsjdvqyiau" path="res://assets/tiles/granja.png" id="Texture_Granja"]
+[ext_resource type="Texture2D" uid="uid://7uh3q3bi5mym" path="res://assets/tiles/grass.png" id="Texture_Grass"]
+[ext_resource type="Texture2D" uid="uid://c20hhxffi0rnj" path="res://assets/tiles/mina.png" id="Texture_Mina"]
+[ext_resource type="Texture2D" uid="uid://d2wwv1ujtqkc0" path="res://assets/tiles/mountain.png" id="Texture_Mountain"]
+[ext_resource type="Texture2D" uid="uid://d4cs7pikm32en" path="res://assets/tiles/muelle.png" id="Texture_Muelle"]
+[ext_resource type="Texture2D" uid="uid://d072g65o0udfe" path="res://assets/tiles/pollution.png" id="Texture_Pollution"]
+[ext_resource type="Texture2D" uid="uid://bgmwnxivgwthp" path="res://assets/tiles/shallow_water.png" id="Texture_Shallow"]
+[ext_resource type="Texture2D" uid="uid://b734xx38owuxa" path="res://assets/tiles/stone.png" id="Texture_Stone"]
+[ext_resource type="Texture2D" uid="uid://cekdjai873231" path="res://assets/tiles/telar.png" id="Texture_Telar"]
+[ext_resource type="Texture2D" uid="uid://d374c2tao6lfm" path="res://assets/tiles/tree.png" id="Texture_Tree"]
+[ext_resource type="Texture2D" uid="uid://cldq5rdyofcpd" path="res://assets/tiles/unexplored.png" id="Texture_Unexplored"]
+[ext_resource type="Texture2D" uid="uid://c180cv84mv363" path="res://assets/tiles/wasteland.png" id="Texture_Wasteland"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_water"]
+texture = ExtResource("Texture_DeepWater")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_grass"]
+texture = ExtResource("Texture_Grass")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_corral"]
+texture = ExtResource("Texture_Corral")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ayto"]
+texture = ExtResource("Texture_Ayto")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_casa"]
+texture = ExtResource("Texture_Casa")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_telar"]
+texture = ExtResource("Texture_Telar")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mina"]
+texture = ExtResource("Texture_Mina")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_granero"]
+texture = ExtResource("Texture_Granero")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_granja"]
+texture = ExtResource("Texture_Granja")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_muelle"]
+texture = ExtResource("Texture_Muelle")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fog_explored"]
+texture = ExtResource("Texture_FogExplored")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pollution"]
+texture = ExtResource("Texture_Pollution")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mtn"]
+texture = ExtResource("Texture_Mountain")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_unexplored"]
+texture = ExtResource("Texture_Unexplored")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_forest"]
+texture = ExtResource("Texture_Tree")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_shallow"]
+texture = ExtResource("Texture_Shallow")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wasteland"]
+texture = ExtResource("Texture_Wasteland")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_stone"]
+texture = ExtResource("Texture_Stone")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gold"]
+texture = ExtResource("Texture_Gold")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cultivo"]
+texture = ExtResource("Texture_Cultivo")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_water")
+sources/1 = SubResource("TileSetAtlasSource_grass")
+sources/2 = SubResource("TileSetAtlasSource_mtn")
+sources/3 = SubResource("TileSetAtlasSource_unexplored")
+sources/4 = SubResource("TileSetAtlasSource_forest")
+sources/5 = SubResource("TileSetAtlasSource_shallow")
+sources/6 = SubResource("TileSetAtlasSource_wasteland")
+sources/7 = SubResource("TileSetAtlasSource_stone")
+sources/8 = SubResource("TileSetAtlasSource_gold")
+sources/9 = SubResource("TileSetAtlasSource_cultivo")
+sources/10 = SubResource("TileSetAtlasSource_corral")
+sources/11 = SubResource("TileSetAtlasSource_ayto")
+sources/12 = SubResource("TileSetAtlasSource_casa")
+sources/13 = SubResource("TileSetAtlasSource_telar")
+sources/14 = SubResource("TileSetAtlasSource_mina")
+sources/15 = SubResource("TileSetAtlasSource_granero")
+sources/16 = SubResource("TileSetAtlasSource_granja")
+sources/17 = SubResource("TileSetAtlasSource_muelle")
+sources/18 = SubResource("TileSetAtlasSource_fog_explored")
+sources/19 = SubResource("TileSetAtlasSource_pollution")

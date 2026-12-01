@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://dk13c730f870n"]
+
+[ext_resource type="Script" uid="uid://ddi5wuqq8cfh" path="res://scripts/objects/teleport_platform.gd" id="2_teleport"]
+[ext_resource type="Texture2D" uid="uid://cyds1nci6yoo5" path="res://assets/textures/grids/Orange/texture_07.png" id="3_7ega8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.25, 0.15, 0.05, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teleport"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ega8"]
+albedo_texture = ExtResource("3_7ega8")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[node name="temple_stage" type="Node3D" unique_id=1109906048]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=2012637350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1646786051]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=531414015]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1106670143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="TeleporterSarah" type="StaticBody3D" parent="." unique_id=1117094638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterSarah" unique_id=121238367]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterSarah" unique_id=1133561960]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterSarah" unique_id=147001947]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/sarah_path_world.tscn"
+platform_name = "Sarah"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterSarah/teleport_area" unique_id=335915249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterSarah" unique_id=2105907666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Sarah"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterTaos" type="StaticBody3D" parent="." unique_id=420740717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterTaos" unique_id=182785178]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTaos" unique_id=750367000]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterTaos" unique_id=1711987518]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/taos_path_world.tscn"
+platform_name = "Taos"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTaos/teleport_area" unique_id=448535354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterTaos" unique_id=162107271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Taos"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterYui" type="StaticBody3D" parent="." unique_id=1774648834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -11)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterYui" unique_id=834535658]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterYui" unique_id=1488615406]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterYui" unique_id=102240695]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/yui_path_world.tscn"
+platform_name = "Yui"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterYui/teleport_area" unique_id=1967527952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterYui" unique_id=1495974075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Yui"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterSpheres" type="StaticBody3D" parent="." unique_id=1533860414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -22)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterSpheres" unique_id=1777189483]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterSpheres" unique_id=895465644]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterSpheres" unique_id=211287985]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/spheres_temple_world.tscn"
+platform_name = "Templo Esferas"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterSpheres/teleport_area" unique_id=1773065603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterSpheres" unique_id=1298215424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Templo Esferas"
+font_size = 64
+outline_size = 8
+
+[node name="TeleporterReturn" type="StaticBody3D" parent="." unique_id=923552950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 21)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterReturn" unique_id=1923736927]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterReturn" unique_id=1455714255]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterReturn" unique_id=1339820077]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/island_world.tscn"
+platform_name = "La Isla"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterReturn/teleport_area" unique_id=1448932145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterReturn" unique_id=916449082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Volver a La Isla"
+font_size = 64
+outline_size = 8
+
+[node name="Structure" type="Node" parent="." unique_id=1567780027]
+
+[node name="UpperFloor" type="CSGBox3D" parent="Structure" unique_id=982331243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -20)
+use_collision = true
+size = Vector3(20, 1, 10)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="LedgeSarah" type="CSGBox3D" parent="Structure" unique_id=1931987678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.5, -5)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="LedgeTaos" type="CSGBox3D" parent="Structure" unique_id=352576646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.5, -5)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="LedgeYui" type="CSGBox3D" parent="Structure" unique_id=1759857483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, -11)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Stairs" type="Node3D" parent="Structure" unique_id=156899822]
+
+[node name="Step1" type="CSGBox3D" parent="Structure/Stairs" unique_id=2018814564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step2" type="CSGBox3D" parent="Structure/Stairs" unique_id=564507864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step3" type="CSGBox3D" parent="Structure/Stairs" unique_id=2052453532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -9)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step4" type="CSGBox3D" parent="Structure/Stairs" unique_id=1721480602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -11)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step5" type="CSGBox3D" parent="Structure/Stairs" unique_id=2048711406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -13)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="Step6" type="CSGBox3D" parent="Structure/Stairs" unique_id=631523143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -15)
+use_collision = true
+size = Vector3(6, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")

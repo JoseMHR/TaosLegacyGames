@@ -1,0 +1,402 @@
+[gd_scene format=3 uid="uid://dp6il503bvf8q"]
+
+[ext_resource type="Material" uid="uid://l02qvns7cvjq" path="res://resources/materials/grey_grid_triplanar.tres" id="1_material"]
+[ext_resource type="Texture2D" uid="uid://brdbj186mt34i" path="res://assets/textures/grids/Orange/texture_10.png" id="2_557fr"]
+[ext_resource type="Texture2D" uid="uid://ch4bixa11a17h" path="res://assets/textures/grids/Orange/texture_12.png" id="3_vrxru"]
+[ext_resource type="Texture2D" uid="uid://v24mxi1mgt5o" path="res://assets/textures/pruebas/textura1.png" id="4_q21q0"]
+[ext_resource type="Texture2D" uid="uid://lcugaw4rpltx" path="res://assets/textures/grids/Purple/texture_02.png" id="5_naujt"]
+[ext_resource type="Texture2D" uid="uid://dhojrnicvn0vu" path="res://assets/textures/pruebas/textura3.png" id="5_q21q0"]
+[ext_resource type="PackedScene" uid="uid://bc7bfyyycd6qg" path="res://assets/plugins/brackeys_3d_game_assets/zombie/zombie.glb" id="6_6yq47"]
+[ext_resource type="Texture2D" uid="uid://bnopobruo0h41" path="res://assets/textures/pruebas/textura2.png" id="6_vrxru"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2"]
+sky_top_color = Color(0.36, 0.56, 0.81, 1)
+sky_horizon_color = Color(0.64, 0.65, 0.67, 1)
+ground_bottom_color = Color(0.12, 0.12, 0.13, 1)
+ground_horizon_color = Color(0.64, 0.65, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("ProceduralSkyMaterial_2")
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q21q0"]
+albedo_texture = ExtResource("4_q21q0")
+uv1_triplanar = true
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wy35i"]
+load_path = "res://.godot/imported/texture_08.png-7880c2d1f838701d0e373015403949e5.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_de2ag"]
+albedo_texture = SubResource("CompressedTexture2D_wy35i")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ngk0"]
+albedo_texture = ExtResource("2_557fr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16ep0"]
+albedo_texture = ExtResource("3_vrxru")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lokh"]
+albedo_texture = ExtResource("5_q21q0")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naujt"]
+albedo_texture = ExtResource("4_q21q0")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xpvkx"]
+albedo_texture = ExtResource("3_vrxru")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6axoi"]
+albedo_texture = ExtResource("5_naujt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6yq47"]
+albedo_texture = ExtResource("4_q21q0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy35i"]
+albedo_texture = ExtResource("6_vrxru")
+
+[node name="TestInteriorsCSGStage" type="Node3D" unique_id=192098176]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1510797402]
+environment = SubResource("Environment_2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=875344223]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=818000311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("1_material")
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="User_Playground" type="Node" parent="." unique_id=1565279194]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="User_Playground" unique_id=1604943133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.56459916, 3.5)
+use_collision = true
+size = Vector3(4, 1, 2)
+material = SubResource("StandardMaterial3D_q21q0")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="User_Playground" unique_id=717876125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.56459916, 5.5)
+use_collision = true
+size = Vector3(4, 1, 2)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="User_Playground" unique_id=349103179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5645992, 5.5)
+use_collision = true
+size = Vector3(4, 1, 2)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="User_Playground" unique_id=693855109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.0645992, 10.5)
+material_override = SubResource("StandardMaterial3D_5ngk0")
+use_collision = true
+size = Vector3(4, 2, 4)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="PruebaObj" type="CSGBox3D" parent="User_Playground" unique_id=1767277045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.56459916, 4)
+material_override = SubResource("StandardMaterial3D_16ep0")
+use_collision = true
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Test_Lego_Area" type="Node3D" parent="." unique_id=1009748759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+
+[node name="Label_Lego" type="Label3D" parent="Test_Lego_Area" unique_id=1210233002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+pixel_size = 0.05
+text = "Lego Style"
+font_size = 64
+
+[node name="Lego_Tree" type="Node3D" parent="Test_Lego_Area" unique_id=1142373594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Trunk1" type="CSGBox3D" parent="Test_Lego_Area/Lego_Tree" unique_id=772851232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Trunk2" type="CSGBox3D" parent="Test_Lego_Area/Lego_Tree" unique_id=319684800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Trunk3" type="CSGBox3D" parent="Test_Lego_Area/Lego_Tree" unique_id=1302641406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Leaves1" type="CSGBox3D" parent="Test_Lego_Area/Lego_Tree" unique_id=357865412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+use_collision = true
+size = Vector3(3, 1, 3)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Leaves2" type="CSGBox3D" parent="Test_Lego_Area/Lego_Tree" unique_id=1448429805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Lego_Platform" type="Node3D" parent="Test_Lego_Area" unique_id=2029207587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Step1" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=1129743845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_5lokh")
+
+[node name="Step2" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=1292790060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+use_collision = true
+material = SubResource("StandardMaterial3D_5lokh")
+
+[node name="Step2_Top" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=2145563810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1)
+use_collision = true
+material = SubResource("StandardMaterial3D_5lokh")
+
+[node name="Step3" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=194538974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+use_collision = true
+material = SubResource("StandardMaterial3D_5lokh")
+
+[node name="Step3_Mid" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=1095300181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
+use_collision = true
+material = SubResource("StandardMaterial3D_5lokh")
+
+[node name="Step3_Top" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=340538335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -2)
+use_collision = true
+material = SubResource("StandardMaterial3D_5lokh")
+
+[node name="Platform" type="CSGBox3D" parent="Test_Lego_Area/Lego_Platform" unique_id=1269960862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5)
+use_collision = true
+size = Vector3(3, 1, 3)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Lego_House" type="Node3D" parent="Test_Lego_Area" unique_id=845439679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+
+[node name="Wall1" type="CSGBox3D" parent="Test_Lego_Area/Lego_House" unique_id=2134501705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
+use_collision = true
+size = Vector3(5, 3, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Wall2" type="CSGBox3D" parent="Test_Lego_Area/Lego_House" unique_id=221396741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2)
+use_collision = true
+size = Vector3(5, 3, 1)
+material = SubResource("StandardMaterial3D_naujt")
+
+[node name="Wall3" type="CSGBox3D" parent="Test_Lego_Area/Lego_House" unique_id=678593264]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 1.5, 0)
+use_collision = true
+size = Vector3(3, 3, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Roof" type="CSGBox3D" parent="Test_Lego_Area/Lego_House" unique_id=1441250464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+use_collision = true
+size = Vector3(5, 1, 5)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Lego_Door" type="Node3D" parent="Test_Lego_Area" unique_id=2099906608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+
+[node name="Pillar1" type="CSGBox3D" parent="Test_Lego_Area/Lego_Door" unique_id=1230436601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Pillar2" type="CSGBox3D" parent="Test_Lego_Area/Lego_Door" unique_id=95200114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 0)
+material_override = SubResource("StandardMaterial3D_xpvkx")
+use_collision = true
+size = Vector3(1, 3, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Header" type="CSGBox3D" parent="Test_Lego_Area/Lego_Door" unique_id=1758456420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Lego_WindowWall" type="Node3D" parent="Test_Lego_Area" unique_id=1449112663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+
+[node name="WallBase" type="CSGBox3D" parent="Test_Lego_Area/Lego_WindowWall" unique_id=260193302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_6axoi")
+use_collision = true
+size = Vector3(5, 1, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="WallSide1" type="CSGBox3D" parent="Test_Lego_Area/Lego_WindowWall" unique_id=502790851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, 0)
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="WallSide2" type="CSGBox3D" parent="Test_Lego_Area/Lego_WindowWall" unique_id=1769307077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
+use_collision = true
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="WallTop" type="CSGBox3D" parent="Test_Lego_Area/Lego_WindowWall" unique_id=480645583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+use_collision = true
+size = Vector3(3, 1, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Test_Native_Area" type="Node3D" parent="." unique_id=1323363391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -8)
+
+[node name="Label_Native" type="Label3D" parent="Test_Native_Area" unique_id=1102975480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+pixel_size = 0.05
+text = "Native CSG"
+font_size = 64
+
+[node name="Native_Tree" type="CSGCombiner3D" parent="Test_Native_Area" unique_id=438500174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+use_collision = true
+
+[node name="Trunk" type="CSGCylinder3D" parent="Test_Native_Area/Native_Tree" unique_id=1692102418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+radius = 0.4
+height = 3.0
+sides = 12
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Leaves" type="CSGSphere3D" parent="Test_Native_Area/Native_Tree" unique_id=2072541522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+radius = 1.5
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Native_Platform" type="CSGCombiner3D" parent="Test_Native_Area" unique_id=735427104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+use_collision = true
+
+[node name="Platform" type="CSGBox3D" parent="Test_Native_Area/Native_Platform" unique_id=621898903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -5)
+size = Vector3(3, 1, 3)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Stairs" type="CSGPolygon3D" parent="Test_Native_Area/Native_Platform" unique_id=517999160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+polygon = PackedVector2Array(0, 0, 0, 2.5, 3.5, 2.5, 3.5, 0)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Native_House" type="CSGCombiner3D" parent="Test_Native_Area" unique_id=887178619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+use_collision = true
+
+[node name="HouseMain" type="CSGBox3D" parent="Test_Native_Area/Native_House" unique_id=689581900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(5, 3, 5)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="HouseInside" type="CSGBox3D" parent="Test_Native_Area/Native_House" unique_id=488723496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("StandardMaterial3D_6yq47")
+operation = 2
+size = Vector3(4, 2.5, 4)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="DoorHole" type="CSGBox3D" parent="Test_Native_Area/Native_House" unique_id=1835012912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, 0)
+operation = 2
+size = Vector3(1, 2, 2)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Native_Door" type="CSGCombiner3D" parent="Test_Native_Area" unique_id=1422839423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+use_collision = true
+
+[node name="DoorFrame" type="CSGBox3D" parent="Test_Native_Area/Native_Door" unique_id=1116605910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(3, 3, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="DoorOpening" type="CSGBox3D" parent="Test_Native_Area/Native_Door" unique_id=937691303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+operation = 2
+size = Vector3(1, 2, 2)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Native_WindowWall" type="CSGCombiner3D" parent="Test_Native_Area" unique_id=1504939003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+use_collision = true
+
+[node name="Wall" type="CSGBox3D" parent="Test_Native_Area/Native_WindowWall" unique_id=649136830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(5, 3, 1)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="WindowHole" type="CSGBox3D" parent="Test_Native_Area/Native_WindowWall" unique_id=1909715780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+operation = 2
+size = Vector3(1, 1, 2)
+material = SubResource("StandardMaterial3D_de2ag")
+
+[node name="Test_Manual" type="Node3D" parent="." unique_id=2090848811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 12)
+
+[node name="Label_Native" type="Label3D" parent="Test_Manual" unique_id=1466908854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+pixel_size = 0.05
+text = "Test Manual"
+font_size = 64
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Test_Manual" unique_id=1919709760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, -1)
+material_override = SubResource("StandardMaterial3D_wy35i")
+use_collision = true
+size = Vector3(6, 4, 1)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Test_Manual/CSGBox3D" unique_id=193090676]
+transform = Transform3D(-4.371139e-08, 4.371139e-08, -1, 1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 0, -1, 0.875)
+operation = 2
+radius = 2.0
+height = 5.504
+sides = 32
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="Test_Manual" unique_id=1922758772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Test_Manual" unique_id=809879420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 3)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Test_Manual" unique_id=1710811274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 2)
+height = 4.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Test_Manual" unique_id=40854307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -1)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Test_Manual" unique_id=305266618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1, -3)
+polygon = PackedVector2Array(0, 0, 0, 4, 2, 2, 5, 0)
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="Test_Manual" unique_id=1895282876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 3)
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 1, 1, -1)
+
+[node name="zombie" parent="." unique_id=1027774344 instance=ExtResource("6_6yq47")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 26)

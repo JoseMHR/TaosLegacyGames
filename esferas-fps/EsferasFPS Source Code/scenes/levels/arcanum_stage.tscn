@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cdqgvo0jubaix"]
+
+[ext_resource type="Script" uid="uid://ddi5wuqq8cfh" path="res://scripts/objects/teleport_platform.gd" id="2_teleport"]
+[ext_resource type="Texture2D" uid="uid://cyds1nci6yoo5" path="res://assets/textures/grids/Light/texture_07.png" id="3_7ega8"]
+[ext_resource type="PackedScene" path="res://scenes/objects/character_unlocker.tscn" id="3_unlocker"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.6, 0.2, 0.6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teleport"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ega8"]
+albedo_texture = ExtResource("3_7ega8")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[node name="arcanum_stage" type="Node3D" unique_id=1569548457]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=35865392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1932041589]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1119982128]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1208415546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="TeleporterTemple" type="StaticBody3D" parent="." unique_id=892002517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterTemple" unique_id=33619852]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTemple" unique_id=143146791]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterTemple" unique_id=1420381275]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/temple_world.tscn"
+platform_name = "Volver al Templo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterTemple/teleport_area" unique_id=506415603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterTemple" unique_id=1222405229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Volver al Templo"
+font_size = 64
+outline_size = 8
+
+[node name="CharacterUnlockerSarah" parent="." unique_id=1869497415 instance=ExtResource("3_unlocker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
+pickup_color = Color(0.8, 0.2, 0.8, 1)
+
+[node name="Node" type="Node" parent="." unique_id=1184605408]
+
+[node name="ObjetoBasico" type="CSGBox3D" parent="Node" unique_id=809889227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+use_collision = true
+size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_7ega8")
+
+[node name="ObjetoBasicoTop" type="CSGBox3D" parent="Node" unique_id=809889228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
+use_collision = true
+size = Vector3(2, 1, 2)
+material = SubResource("StandardMaterial3D_7ega8")

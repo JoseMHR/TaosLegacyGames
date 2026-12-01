@@ -1,0 +1,25 @@
+keys,en,es
+KEY_NEW_GAME,New Game,Nueva Partida
+KEY_FPS_DEMO,Test Room,Habitacion Tests
+KEY_OPTIONS,Options,Opciones
+KEY_CREDITS,Credits,Créditos
+KEY_EXIT,Exit,Salir
+KEY_BACK,Back,Volver
+KEY_LANGUAGE,Language,Idioma
+KEY_ENGLISH,English,Inglés
+KEY_SPANISH,Spanish,Español
+KEY_TITLE,The Legend of Spheres,La leyenda de las esferas
+KEY_CREDITS_TEXT,"Created by: JoseMHR
+Based on the novel 'The Legend of Spheres'","Creado por: JoseMHR
+Basado en la novela 'La leyenda de las esferas'"
+KEY_ABOUT_TITLE,About Pocket Godot,Acerca de Pocket Godot
+KEY_PAUSED,Paused,Pausado
+KEY_RESUME,Resume,Reanudar
+KEY_EXIT_TO_MENU,Exit to Main Menu,Salir al Menú Principal
+KEY_COMBAT_DAMAGE,"You dealt %d damage to the enemy","Has hecho %d de daño al enemigo"
+KEY_COMBAT_VICTORY,You Won!,¡Has ganado!
+KEY_ATTACK,Attack,Atacar
+KEY_DEFEND,Defend,Defenderse
+KEY_SKILLS,Skills,Habilidades
+KEY_MENU,Menu,Menú
+

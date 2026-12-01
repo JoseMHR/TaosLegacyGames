@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://interactable_door_uid"]
+
+[ext_resource type="Script" path="res://scripts/objects/interactable_door.gd" id="1_door_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+size = Vector3(1, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(1, 2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Material_door"]
+albedo_color = Color(0.545098, 0.270588, 0.0745098, 1)
+metallic = 0.2
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interaction"]
+size = Vector3(3, 2.5, 3)
+
+[node name="InteractableDoor" type="AnimatableBody3D"]
+script = ExtResource("1_door_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("Material_door")
+mesh = SubResource("BoxMesh_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_door")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("BoxShape3D_interaction")

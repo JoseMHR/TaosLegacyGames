@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://biwjk3xiom3kc"]
+
+[ext_resource type="Script" uid="uid://bimogj0b8272c" path="res://scripts/BuildingData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tiles/muelle.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+id = "muelle"
+display_name = "Muelle"
+texture = ExtResource("2_texture")
+wood_cost = 40
+population_required = 2
+type = "Trabajo"
+produces_resource = "food"
+production_amount = 8
+production_interval = 5.0

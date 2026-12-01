@@ -1,0 +1,96 @@
+[gd_scene load_steps=11 format=3 uid="uid://island_stage_uid"]
+
+[ext_resource type="Script" uid="uid://ddi5wuqq8cfh" path="res://scripts/objects/teleport_platform.gd" id="2_teleport"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+albedo_color = Color(0, 0.45098, 0.701961, 1)
+metallic = 0.3
+roughness = 0.1
+emission_enabled = true
+emission = Color(0, 0.223529, 0.443137, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ocean"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sand"]
+albedo_color = Color(0.760784, 0.698039, 0.501961, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_island"]
+height = 5.0
+radius = 40.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.2, 0.5, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teleport"]
+size = Vector3(5, 2, 5)
+
+[node name="island_stage" type="Node3D"]
+
+[node name="Ocean" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ocean"]
+size = Vector3(500, 1, 500)
+material = SubResource("StandardMaterial3D_water")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ocean"]
+shape = SubResource("BoxShape3D_ocean")
+
+[node name="IslandBase" type="StaticBody3D" parent="."]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="IslandBase"]
+radius = 40.0
+height = 5.0
+sides = 32
+material = SubResource("StandardMaterial3D_sand")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IslandBase"]
+shape = SubResource("CylinderShape3D_island")
+
+[node name="GrassLayer" type="CSGCylinder3D" parent="IslandBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+radius = 35.0
+height = 0.5
+sides = 32
+material = SubResource("StandardMaterial3D_grass")
+
+[node name="StartPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="TeleporterToTemple" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -15)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TeleporterToTemple"]
+mesh = SubResource("BoxMesh_platform")
+surface_material_override/0 = SubResource("StandardMaterial3D_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterToTemple"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="TeleporterToTemple"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/main/temple_world.tscn"
+platform_name = "El Templo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleporterToTemple/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="TeleporterToTemple"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Ir al Templo"
+font_size = 64
+outline_size = 8

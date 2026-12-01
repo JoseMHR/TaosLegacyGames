@@ -1,0 +1,600 @@
+[gd_scene format=3 uid="uid://cqjs0cyk36efd"]
+
+[ext_resource type="PackedScene" uid="uid://bb0dcinj3d5r" path="res://scenes/controller_layouts/joystick_touch_pad.tscn" id="1_joystick"]
+[ext_resource type="Script" uid="uid://bors581jg6g0a" path="res://scripts/ui/game_ui.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bgx4cc3c45keo" path="res://scenes/menus/info_menu.tscn" id="2_info"]
+[ext_resource type="Texture2D" uid="uid://cqft4fr8q6yku" path="res://assets/icons/home.png" id="2_home"]
+[ext_resource type="Script" uid="uid://i5objg6mgwsv" path="res://scripts/ui/energy_bar.gd" id="3_energy_bar"]
+[ext_resource type="Script" uid="uid://cc26jnmb8l88c" path="res://scripts/menus/home_button.gd" id="3_home_script"]
+[ext_resource type="Texture2D" uid="uid://ded2m23ho7b2r" path="res://assets/icons/circle_medium.png" id="4_circle"]
+[ext_resource type="Script" uid="uid://cn50le3qvqu4r" path="res://scripts/ui/dash_effect.gd" id="4_dash_effect"]
+[ext_resource type="Texture2D" uid="uid://bnosij5pvou5c" path="res://assets/avatar/av_sarah.png" id="5_sarah"]
+[ext_resource type="Shader" uid="uid://bwvwka228fuh2" path="res://resources/shaders/circle_crop.gdshader" id="5_shader"]
+[ext_resource type="Texture2D" uid="uid://br8kw3p0ros1k" path="res://assets/avatar/av_taos.png" id="6_taos"]
+[ext_resource type="Texture2D" uid="uid://ebpakgq270b4" path="res://assets/avatar/av_yui.png" id="7_yui"]
+[ext_resource type="Texture2D" uid="uid://bdjg4i23a6ehq" path="res://assets/skills/ac_saltar.png" id="8_jump"]
+[ext_resource type="Texture2D" uid="uid://ccp6f0s1rlbns" path="res://assets/skills/ef_attack.png" id="9_attack"]
+[ext_resource type="Texture2D" path="res://assets/icons/ic_inventario.png" id="10_inventory"]
+[ext_resource type="Texture2D" path="res://assets/icons/ic_flechaSimple.png" id="11_arrow"]
+[ext_resource type="Texture2D" path="res://assets/icons/ic_dinero.png" id="12_money"]
+[ext_resource type="Texture2D" path="res://assets/icons/ic_experience.png" id="13_exp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_circle"]
+shader = ExtResource("5_shader")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_border_silver"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.75, 0.75, 0.75, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_border_white"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0, 0, 0, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_health"]
+bg_color = Color(0, 0.7, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_energy"]
+bg_color = Color(1, 0.5, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="game_ui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="PlayerStats" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 120.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerStats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="PortraitContainer" type="VBoxContainer" parent="PlayerStats/HBoxContainer"]
+layout_mode = 2
+
+[node name="PlayerPortrait" type="TextureButton" parent="PlayerStats/HBoxContainer/PortraitContainer"]
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("5_sarah")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Border" type="Panel" parent="PlayerStats/HBoxContainer/PortraitContainer/PlayerPortrait"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_border_silver")
+
+[node name="NameLabel" type="Label" parent="PlayerStats/HBoxContainer/PortraitContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "Character"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="PlayerStats/HBoxContainer/PortraitContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "LV: 0"
+horizontal_alignment = 1
+
+[node name="InfoContainer" type="VBoxContainer" parent="PlayerStats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="BarsContainer" type="VBoxContainer" parent="PlayerStats/HBoxContainer/InfoContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="PlayerStats/HBoxContainer/InfoContainer/BarsContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_player_health")
+value = 100.0
+show_percentage = false
+
+[node name="BorderOverlay" type="Panel" parent="PlayerStats/HBoxContainer/InfoContainer/BarsContainer/PlayerHealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar_border_white")
+
+[node name="HealthLabel" type="Label" parent="PlayerStats/HBoxContainer/InfoContainer/BarsContainer/PlayerHealthBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -15.0
+offset_right = 50.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="energy_bar" type="ProgressBar" parent="PlayerStats/HBoxContainer/InfoContainer/BarsContainer"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_player_energy")
+value = 100.0
+show_percentage = false
+script = ExtResource("3_energy_bar")
+
+[node name="BorderOverlay" type="Panel" parent="PlayerStats/HBoxContainer/InfoContainer/BarsContainer/energy_bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar_border_white")
+
+[node name="energy_label" type="Label" parent="PlayerStats/HBoxContainer/InfoContainer/BarsContainer/energy_bar"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -15.0
+offset_right = 50.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoneyContainer" type="HBoxContainer" parent="PlayerStats/HBoxContainer/InfoContainer"]
+layout_mode = 2
+
+[node name="IconBackground" type="TextureRect" parent="PlayerStats/HBoxContainer/InfoContainer/MoneyContainer"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("4_circle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="PlayerStats/HBoxContainer/InfoContainer/MoneyContainer/IconBackground"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_money")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="PlayerStats/HBoxContainer/InfoContainer/MoneyContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+
+[node name="ExpContainer" type="HBoxContainer" parent="PlayerStats/HBoxContainer/InfoContainer"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="PlayerStats/HBoxContainer/InfoContainer/ExpContainer"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_exp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ExpLabel" type="Label" parent="PlayerStats/HBoxContainer/InfoContainer/ExpContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+
+[node name="SwitchMenu" type="VBoxContainer" parent="PlayerStats"]
+visible = false
+layout_mode = 1
+offset_left = 10.0
+offset_top = 85.0
+offset_right = 60.0
+offset_bottom = 245.0
+
+[node name="BtnSarah" type="TextureButton" parent="PlayerStats/SwitchMenu"]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("5_sarah")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnTaos" type="TextureButton" parent="PlayerStats/SwitchMenu"]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("6_taos")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnYui" type="TextureButton" parent="PlayerStats/SwitchMenu"]
+visible = false
+material = SubResource("ShaderMaterial_circle")
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("7_yui")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="joystick_touch_pad" parent="." instance=ExtResource("1_joystick")]
+layout_mode = 1
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = -2.0
+
+[node name="info_button" type="TextureButton" parent="."]
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 1
+offset_left = 1000.0
+offset_top = 12.0
+offset_right = 1064.0
+offset_bottom = 76.0
+texture_normal = ExtResource("10_inventory")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="home_button" type="TextureButton" parent="."]
+modulate = Color(1, 1, 1, 0.454902)
+layout_mode = 1
+offset_left = 1079.0
+offset_top = 12.0
+offset_right = 1143.0
+offset_bottom = 76.0
+texture_normal = ExtResource("2_home")
+script = ExtResource("3_home_script")
+
+[node name="crosshair" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_circle")
+expand_mode = 1
+
+[node name="right_side_buttons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="action_button_f" type="TouchScreenButton" parent="right_side_buttons"]
+modulate = Color(1, 1, 1, 0.8)
+material = SubResource("ShaderMaterial_circle")
+position = Vector2(-220, -213)
+scale = Vector2(0.45, 0.45)
+texture_normal = ExtResource("4_circle")
+action = "ability_f"
+
+[node name="action_button_q" type="TouchScreenButton" parent="right_side_buttons"]
+modulate = Color(1, 1, 1, 0.8)
+material = SubResource("ShaderMaterial_circle")
+position = Vector2(-250, -95)
+scale = Vector2(0.45, 0.45)
+texture_normal = ExtResource("4_circle")
+action = "ability_q"
+
+[node name="action_button_r" type="TouchScreenButton" parent="right_side_buttons"]
+modulate = Color(1, 1, 1, 0.8)
+material = SubResource("ShaderMaterial_circle")
+position = Vector2(-100, -248)
+scale = Vector2(0.45, 0.45)
+texture_normal = ExtResource("4_circle")
+action = "ability_r"
+
+[node name="btn_cam_up" type="TouchScreenButton" parent="right_side_buttons"]
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(-350, -95)
+scale = Vector2(0.34, 0.34)
+texture_normal = ExtResource("4_circle")
+action = "cam_zoom_out"
+
+[node name="arrow" type="Sprite2D" parent="right_side_buttons/btn_cam_up"]
+position = Vector2(128, 128)
+texture = ExtResource("11_arrow")
+
+[node name="btn_cam_down" type="TouchScreenButton" parent="right_side_buttons"]
+modulate = Color(1, 1, 1, 0.8)
+position = Vector2(-350, -213)
+scale = Vector2(0.34, 0.34)
+texture_normal = ExtResource("4_circle")
+action = "cam_zoom_in"
+
+[node name="arrow" type="Sprite2D" parent="right_side_buttons/btn_cam_down"]
+position = Vector2(128, 128)
+rotation = 3.14159
+texture = ExtResource("11_arrow")
+
+[node name="jump_button" type="TouchScreenButton" parent="right_side_buttons"]
+modulate = Color(1, 1, 1, 0.8)
+material = SubResource("ShaderMaterial_circle")
+position = Vector2(-120, -120)
+texture_normal = ExtResource("8_jump")
+action = "jump"
+
+[node name="interaction_message" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Pulsa E para abrir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dialogue_label" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 100.0
+offset_right = 300.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Diálogo del NPC"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="NotificationLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 100.0
+offset_right = 400.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Has adquirido la habilidad X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SceneNameContainer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SceneNameLabel" type="Label" parent="SceneNameContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -100.0
+offset_right = 400.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 72
+text = "SCENE NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dash_effect" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_dash_effect")
+
+[node name="Border" type="ColorRect" parent="dash_effect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="TopBorder" type="ColorRect" parent="dash_effect/Border"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 20.0
+grow_horizontal = 2
+
+[node name="BottomBorder" type="ColorRect" parent="dash_effect/Border"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LeftBorder" type="ColorRect" parent="dash_effect/Border"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 20.0
+grow_vertical = 2
+
+[node name="RightBorder" type="ColorRect" parent="dash_effect/Border"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="attack_effect" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 200)
+mouse_filter = 2
+texture = ExtResource("9_attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoMenu" parent="." instance=ExtResource("2_info")]
+visible = false
+
+[connection signal="pressed" from="home_button" to="home_button" method="_on_pressed"]

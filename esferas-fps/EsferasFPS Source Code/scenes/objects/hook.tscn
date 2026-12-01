@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://hook_scene_uid"]
+
+[ext_resource type="Script" path="res://scripts/objects/hook.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+transparency = 1
+albedo_color = Color(0.6, 0.8, 1, 0.4)
+emission_enabled = true
+emission = Color(0.4, 0.6, 1, 1)
+emission_energy_multiplier = 2.0
+rim_enabled = true
+rim = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+material = SubResource("StandardMaterial3D_1")
+radius = 0.15
+height = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_Arm"]
+material = SubResource("StandardMaterial3D_1")
+size = Vector3(0.2, 0.2, 1)
+
+[node name="Hook" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Head" type="Area3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head"]
+mesh = SubResource("SphereMesh_1")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Head"]
+light_color = Color(0.4, 0.6, 1, 1)
+light_energy = 2.0
+omni_range = 5.0
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_Arm")
+
+[connection signal="body_entered" from="Head" to="." method="_on_head_body_entered"]

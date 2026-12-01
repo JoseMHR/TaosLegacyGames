@@ -193,7 +193,7 @@
     <!-- Filter chips -->
     <div class="flex items-center gap-2 mt-6 overflow-x-auto pb-2 scrollbar-none" id="filter-container">
       <button onclick="filterGames('all')" id="filter-btn-all" class="filter-btn active px-4 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25 transition">
-        Todos (7)
+        Todos (9)
       </button>
       <button onclick="filterGames('2015')" id="filter-btn-2015" class="filter-btn px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 hover:border-cyan-500/30 transition">
         2015: Era Móvil (6)
@@ -203,6 +203,9 @@
       </button>
       <button onclick="filterGames('andengine')" id="filter-btn-andengine" class="filter-btn px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 hover:border-cyan-500/30 transition">
         AndEngine
+      </button>
+      <button onclick="filterGames('godot')" id="filter-btn-godot" class="filter-btn px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 hover:border-cyan-500/30 transition">
+        2025: Prototipos Godot (2)
       </button>
     </div>
   </header>
@@ -454,6 +457,76 @@
         </div>
       </div>
 
+      <!-- 8. Esferas FPS (Godot 4) -->
+      <div class="game-card legacy-card rounded-2xl flex flex-col justify-between group" data-year="2025" data-engine="godot">
+        <div>
+          <div class="p-3.5 pb-0">
+            <div class="h-48 rounded-xl overflow-hidden bg-slate-950 relative border border-slate-800/80 img-vignette cursor-pointer" onclick="openLightbox('esferas-fps')" title="Ver capturas">
+              <img src="./esferas-fps/Screenshot/gameplay.jpg" alt="Esferas FPS" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" loading="lazy">
+              <span id="badge-date-8" class="badge-year absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-xs font-bold z-10">
+                Dic 2025
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md text-cyan-300 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition z-10 flex items-center gap-1 border border-cyan-500/30">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> <span class="lb-view-hint">Captura 3D</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 pt-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400" id="card-8-tag">Godot 4 (3D / Touch FPS)</span>
+            <h3 class="text-xl font-bold text-white mt-1 group-hover:text-sky-300 transition">Esferas FPS</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" id="card-8-desc">
+              Prototipo 3D en primera persona ambientado en la Saga Lázaro: habilidades psíquicas, energía y controles táctiles para móvil.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-800/80 text-xs relative z-10">
+          <button onclick="openLightbox('esferas-fps')"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold transition">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> <span class="btn-gallery-label">Galería Capturas</span>
+          </button>
+          <a href="https://github.com/JoseMHR/TaosLegacyGames/tree/main/esferas-fps" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition flex items-center gap-1">
+            <span class="btn-code-label">Código</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 9. Juego de Gestión (Godot 4) -->
+      <div class="game-card legacy-card rounded-2xl flex flex-col justify-between group" data-year="2025" data-engine="godot">
+        <div>
+          <div class="p-3.5 pb-0">
+            <div class="h-48 rounded-xl overflow-hidden bg-slate-950 relative border border-slate-800/80 img-vignette cursor-pointer" onclick="openLightbox('juego-gestion')" title="Ver capturas">
+              <img src="./juego-gestion/Screenshot/gameplay.jpg" alt="Juego de Gestión" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" loading="lazy">
+              <span id="badge-date-9" class="badge-year absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-xs font-bold z-10">
+                Dic 2025
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md text-cyan-300 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition z-10 flex items-center gap-1 border border-cyan-500/30">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> <span class="lb-view-hint">Captura 2D</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 pt-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400" id="card-9-tag">Godot 4 (2D / Gestión)</span>
+            <h3 class="text-xl font-bold text-white mt-1 group-hover:text-amber-300 transition">Juego de Gestión</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed" id="card-9-desc">
+              Prototipo 2D de construcción y gestión de aldea: recursos, edificios por casillas, caminos y purificación del mapa.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-800/80 text-xs relative z-10">
+          <button onclick="openLightbox('juego-gestion')"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold transition">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> <span class="btn-gallery-label">Galería Capturas</span>
+          </button>
+          <a href="https://github.com/JoseMHR/TaosLegacyGames/tree/main/juego-gestion" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition flex items-center gap-1">
+            <span class="btn-code-label">Código</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
     </div>
 
     <!-- Current Projects Section (Replaces Old Flagship Banner) -->
@@ -636,10 +709,11 @@
         topBanner: "<span class=\"font-bold text-cyan-300\">Cápsula del Tiempo & Archivo Histórico:</span> Este repositorio preserva el código fuente original de mis primeros proyectos y experimentos con videojuegos hace más de una década (2014–2016). Es código antiguo y obsoleto, conservado por mero valor nostálgico para no borrar mis orígenes y recordar dónde empezó todo.",
         headerDesc: "Museo interactivo y código fuente original: AndEngine GLES2, Android KitKat/Lollipop, Eclipse y Unity 5.",
         btnGithub: "Ver en GitHub",
-        filterAll: "Todos (7)",
+        filterAll: "Todos (9)",
         filter2015: "2015: Era Móvil (6)",
         filter2016: "2016: Game Jam 3D (1)",
         filterAndengine: "AndEngine",
+        filterGodot: "2025: Prototipos Godot (2)",
         apkBtn: "Descargar APK",
         codeBtn: "Código",
         galleryBtn: "Galería Capturas",
@@ -658,6 +732,12 @@
         card6Desc: "Motor propio para novelas interactivas en Java: árbol de actores, inventario, mapa interactivo y diálogos ramificados.",
         card7Tag: "Unity 5 (C# / 3D)",
         card7Desc: "Videojuego 3D creado para la Global Game Jam 2016: físicas en Unity, animadores Mecanim y temática ritual vikinga.",
+        card8Tag: "Godot 4 (3D / Touch FPS)",
+        card8Desc: "Prototipo 3D en primera persona ambientado en la Saga Lázaro: habilidades psíquicas, energía y controles táctiles para móvil.",
+        badgeDate8: "Dic 2025",
+        card9Tag: "Godot 4 (2D / Gestión)",
+        card9Desc: "Prototipo 2D de construcción y gestión de aldea: recursos, edificios por casillas, caminos y purificación del mapa.",
+        badgeDate9: "Dic 2025",
         currentProjectsTag: "<i data-lucide=\"compass\" class=\"w-4 h-4\"></i> De los inicios a la actualidad",
         currentProjectsTitle: "Muchos años y proyectos después, hemos llegado al presente",
         currentProjectsDesc: "Han pasado muchos años y muchos proyectos desde aquellos primeros experimentos en 2014–2016. Con toda esa experiencia acumulada, hoy el trabajo continúa en estas creaciones actuales:",
@@ -683,10 +763,11 @@
         topBanner: "<span class=\"font-bold text-cyan-300\">Time Capsule & Historical Archive:</span> This repository preserves the original source code of my first game development experiments over a decade ago (2014–2016). This is vintage, obsolete code maintained purely for nostalgic and historical value: honoring my origins as a developer and remembering where it all began.",
         headerDesc: "Interactive museum and original source code: AndEngine GLES2, Android KitKat/Lollipop, Eclipse, and Unity 5.",
         btnGithub: "View on GitHub",
-        filterAll: "All (7)",
+        filterAll: "All (9)",
         filter2015: "2015: Mobile Era (6)",
         filter2016: "2016: 3D Game Jam (1)",
         filterAndengine: "AndEngine",
+        filterGodot: "2025: Godot Prototypes (2)",
         apkBtn: "Download APK",
         codeBtn: "Code",
         galleryBtn: "Screenshots",
@@ -706,6 +787,12 @@
         card7Tag: "Unity 5 (C# / 3D)",
         card7Desc: "3D action game developed during the Global Game Jam 2016: Unity 5 physics, Mecanim state animators, and Norse ritual lore.",
         badgeDate7: "Jan 2016",
+        card8Tag: "Godot 4 (3D / Touch FPS)",
+        card8Desc: "3D first-person prototype set in The Lazarus Saga universe: psychic abilities, energy system, and mobile touch controls.",
+        badgeDate8: "Dec 2025",
+        card9Tag: "Godot 4 (2D / City Builder)",
+        card9Desc: "2D village management and tile-building prototype: resources, buildings, roads, and corrupted land purification.",
+        badgeDate9: "Dec 2025",
         currentProjectsTag: "<i data-lucide=\"compass\" class=\"w-4 h-4\"></i> From the Early Days to the Present",
         currentProjectsTitle: "Many years and projects later, we have arrived at the present",
         currentProjectsDesc: "Many years and projects have passed since those first experiments in 2014–2016. Building upon that journey, here are the current projects I am actively creating:",
@@ -760,6 +847,8 @@
       document.getElementById('filter-btn-2015').textContent = t.filter2015;
       document.getElementById('filter-btn-2016').textContent = t.filter2016;
       document.getElementById('filter-btn-andengine').textContent = t.filterAndengine;
+      const fGodot = document.getElementById('filter-btn-godot');
+      if (fGodot && t.filterGodot) fGodot.textContent = t.filterGodot;
 
       // Cards
       document.getElementById('card-1-tag').textContent = t.card1Tag;
@@ -778,6 +867,14 @@
       document.getElementById('card-7-desc').textContent = t.card7Desc;
       const b7 = document.getElementById('badge-date-7');
       if (b7 && t.badgeDate7) b7.textContent = t.badgeDate7;
+      document.getElementById('card-8-tag').textContent = t.card8Tag;
+      document.getElementById('card-8-desc').textContent = t.card8Desc;
+      const b8 = document.getElementById('badge-date-8');
+      if (b8 && t.badgeDate8) b8.textContent = t.badgeDate8;
+      document.getElementById('card-9-tag').textContent = t.card9Tag;
+      document.getElementById('card-9-desc').textContent = t.card9Desc;
+      const b9 = document.getElementById('badge-date-9');
+      if (b9 && t.badgeDate9) b9.textContent = t.badgeDate9;
       const lbApkText = document.getElementById('lb-apk-text');
       if (lbApkText && t.lbApk) lbApkText.textContent = t.lbApk;
       const lbCodeText = document.getElementById('lb-code-text');
@@ -844,6 +941,8 @@
         } else if (filter === '2016' && card.dataset.year === '2016') {
           card.classList.remove('hidden');
         } else if (filter === 'andengine' && card.dataset.engine === 'andengine') {
+          card.classList.remove('hidden');
+        } else if (filter === 'godot' && card.dataset.engine === 'godot') {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
@@ -1061,6 +1160,30 @@
         code: 'https://github.com/JoseMHR/TaosLegacyGames/tree/main/viking-ritual',
         images: [
           { src: './viking-ritual/Screenshot/gameplay.jpg', label: 'Planeta 3D - Global Game Jam' }
+        ]
+      },
+      'esferas-fps': {
+        title: 'Esferas FPS',
+        year: 'Dic 2025',
+        engine: 'Godot 4 (3D / Touch FPS)',
+        desc_es: 'Prototipo 3D en primera persona ambientado en la Saga Lázaro: habilidades psíquicas, energía y controles táctiles para móvil.',
+        desc_en: '3D first-person prototype set in The Lazarus Saga universe: psychic abilities, energy system, and mobile touch controls.',
+        apk: null,
+        code: 'https://github.com/JoseMHR/TaosLegacyGames/tree/main/esferas-fps',
+        images: [
+          { src: './esferas-fps/Screenshot/gameplay.jpg', label: 'Gameplay 3D FPS - Godot 4' }
+        ]
+      },
+      'juego-gestion': {
+        title: 'Juego de Gestión',
+        year: 'Dic 2025',
+        engine: 'Godot 4 (2D / Gestión)',
+        desc_es: 'Prototipo 2D de construcción y gestión de aldea: recursos, edificios por casillas, caminos y purificación del mapa.',
+        desc_en: '2D village management and tile-building prototype: resources, buildings, roads, and corrupted land purification.',
+        apk: null,
+        code: 'https://github.com/JoseMHR/TaosLegacyGames/tree/main/juego-gestion',
+        images: [
+          { src: './juego-gestion/Screenshot/gameplay.jpg', label: 'Mapa de Aldea y Recursos - Godot 4' }
         ]
       }
     };

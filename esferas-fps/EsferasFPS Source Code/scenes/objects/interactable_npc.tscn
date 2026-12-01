@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://interactable_npc_uid"]
+
+[ext_resource type="Script" path="res://scripts/objects/interactable_npc.gd" id="1_npc_script"]
+[ext_resource type="Texture2D" path="res://assets/npcs/npc_ejemplo.png" id="2_sprite"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_npc"]
+radius = 0.5
+height = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interaction"]
+size = Vector3(3, 2.5, 3)
+
+[node name="InteractableNPC" type="StaticBody3D"]
+script = ExtResource("1_npc_script")
+npc_name = "NPC"
+dialogue_text = "Hola Lázaro, ¿cómo estás?"
+interaction_message = "Pulsa E para hablar"
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+pixel_size = 0.005
+billboard = 2
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_npc")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("BoxShape3D_interaction")

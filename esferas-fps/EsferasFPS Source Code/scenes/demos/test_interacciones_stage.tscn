@@ -1,0 +1,217 @@
+[gd_scene load_steps=28 format=3 uid="uid://test_interacciones_stage_uid"]
+
+[ext_resource type="Material" uid="uid://l02qvns7cvjq" path="res://resources/materials/grey_grid_triplanar.tres" id="1_material"]
+[ext_resource type="Script" uid="uid://ddi5wuqq8cfh" path="res://scripts/objects/teleport_platform.gd" id="2_teleport"]
+[ext_resource type="Script" uid="uid://dqsdb5j0rlwq7" path="res://scripts/objects/water_zone.gd" id="3_water"]
+[ext_resource type="Script" uid="uid://crrvoy5yp5fk0" path="res://scripts/objects/hazard_zone.gd" id="4_hazard"]
+[ext_resource type="PackedScene" path="res://scenes/objects/simple_tree.tscn" id="5_tree"]
+[ext_resource type="PackedScene" path="res://scenes/objects/simple_house.tscn" id="6_house"]
+[ext_resource type="PackedScene" path="res://scenes/objects/movable_box.tscn" id="7_movable"]
+[ext_resource type="PackedScene" path="res://scenes/objects/moving_platform.tscn" id="8_moving"]
+[ext_resource type="PackedScene" path="res://scenes/objects/static_box.tscn" id="9_static"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactable_door.tscn" id="10_door"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactable_npc.tscn" id="11_npc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(100, 40, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_yellow"]
+albedo_color = Color(1, 1, 0, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_return"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_return"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teleport"]
+size = Vector3(5, 2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Water"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="Material_Water"]
+transparency = 1
+albedo_color = Color(0, 0.5, 1, 0.5)
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_Water"]
+material = SubResource("Material_Water")
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Lava"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="Material_Lava"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.2, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_Lava"]
+material = SubResource("Material_Lava")
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Spikes"]
+size = Vector3(10, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="Material_Spike"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+metallic = 0.8
+
+[sub_resource type="PrismMesh" id="PrismMesh_Spike"]
+material = SubResource("Material_Spike")
+
+[node name="unified_test_stage" type="Node3D"]
+
+[node name="floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("1_material")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="walls" type="StaticBody3D" parent="."]
+
+[node name="south_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 50.5)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="west_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -50.5, 2, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="north_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -50.5)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="east_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 50.5, 2, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="return_platform" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="return_platform"]
+material_override = SubResource("Material_yellow")
+mesh = SubResource("BoxMesh_return")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="return_platform"]
+shape = SubResource("BoxShape3D_return")
+
+[node name="teleport_area" type="Area3D" parent="return_platform"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/demos/unified_test_demo.tscn"
+platform_name = "Reload Stage"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="return_platform/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="return_platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Reload Stage"
+font_size = 64
+outline_size = 8
+
+[node name="WaterZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.5, -20)
+script = ExtResource("3_water")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterZone"]
+shape = SubResource("BoxShape3D_Water")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WaterZone"]
+mesh = SubResource("BoxMesh_Water")
+
+[node name="LavaZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.25, -20)
+script = ExtResource("4_hazard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LavaZone"]
+shape = SubResource("BoxShape3D_Lava")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LavaZone"]
+mesh = SubResource("BoxMesh_Lava")
+
+[node name="SpikesZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+script = ExtResource("4_hazard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpikesZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_Spikes")
+
+[node name="Spike1" type="MeshInstance3D" parent="SpikesZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 0)
+mesh = SubResource("PrismMesh_Spike")
+
+[node name="Spike2" type="MeshInstance3D" parent="SpikesZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
+mesh = SubResource("PrismMesh_Spike")
+
+[node name="Spike3" type="MeshInstance3D" parent="SpikesZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PrismMesh_Spike")
+
+[node name="Spike4" type="MeshInstance3D" parent="SpikesZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+mesh = SubResource("PrismMesh_Spike")
+
+[node name="Spike5" type="MeshInstance3D" parent="SpikesZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 0)
+mesh = SubResource("PrismMesh_Spike")
+
+[node name="SimpleTree" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.611025, 0, -32.41782)
+
+[node name="SimpleHouse" parent="." instance=ExtResource("6_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.003563, 0, -19.689137)
+
+[node name="PowerBoxes" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="MovableBox1" parent="PowerBoxes" instance=ExtResource("7_movable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2162957, 2, -11.524101)
+
+[node name="MovableBox2" parent="PowerBoxes" instance=ExtResource("7_movable")]
+transform = Transform3D(-0.9989658, -0.04546758, 0, 0.04546758, -0.9989658, 0, 0, 0, 1, -10.408928, 2, -12.388691)
+
+[node name="TimeElevator" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+
+[node name="MovingPlatform" parent="TimeElevator" instance=ExtResource("8_moving")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+move_direction = Vector3(0, 1, 0)
+move_distance = 6.0
+
+[node name="HookPillars" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="Pillar1" parent="HookPillars" instance=ExtResource("9_static")]
+transform = Transform3D(1, 0, 0, 0, 6, 0, 0, 0, 1, -11.698463, 3, -31.578285)
+
+[node name="Pillar2" parent="HookPillars" instance=ExtResource("9_static")]
+transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 1, 9.92033, 5, -10.529625)
+
+[node name="Interactions" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 25)
+
+[node name="InteractableDoor" parent="Interactions" instance=ExtResource("10_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="InteractableNPC" parent="Interactions" instance=ExtResource("11_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.18583, 0.34510982, -30.242416)

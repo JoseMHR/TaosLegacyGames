@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dcac33sy62v81"]
+
+[ext_resource type="Script" uid="uid://bimogj0b8272c" path="res://scripts/BuildingData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tiles/corral.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+id = "corral"
+display_name = "Corral"
+texture = ExtResource("2_texture")
+wood_cost = 20
+population_required = 1
+type = "Trabajo"
+produces_resource = "food"
+production_amount = 3
+production_interval = 4.0

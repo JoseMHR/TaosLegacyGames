@@ -1,0 +1,192 @@
+[gd_scene load_steps=10 format=3 uid="uid://3gpgvpq8cj60"]
+
+[ext_resource type="Material" uid="uid://l02qvns7cvjq" path="res://resources/materials/grey_grid_triplanar.tres" id="1_material"]
+[ext_resource type="Script" uid="uid://ddi5wuqq8cfh" path="res://scripts/objects/teleport_platform.gd" id="2_teleport"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(50, 40, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_red"]
+albedo_color = Color(1, 0, 0, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teleport"]
+size = Vector3(5, 2, 5)
+
+[node name="test_hub" type="Node3D"]
+
+[node name="floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("1_material")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="walls" type="StaticBody3D" parent="."]
+
+[node name="south_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 25.5)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="west_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -25.5, 2, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="north_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -25.5)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="east_wall" type="CollisionShape3D" parent="walls"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 25.5, 2, 0)
+shape = SubResource("BoxShape3D_wall")
+
+[node name="platforms" type="Node3D" parent="."]
+
+[node name="platform_unified" type="StaticBody3D" parent="platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platforms/platform_unified"]
+material_override = SubResource("Material_red")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_unified"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="platforms/platform_unified"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/demos/test_interacciones_demo.tscn"
+platform_name = "Sala de Pruebas"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_unified/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="platforms/platform_unified"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Sala Interacciones"
+font_size = 64
+outline_size = 8
+
+[node name="platform_combat" type="StaticBody3D" parent="platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1893787, 0.25, -10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platforms/platform_combat"]
+material_override = SubResource("Material_red")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_combat"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="platforms/platform_combat"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/demos/test_combat_demo.tscn"
+platform_name = "Sala Combates"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_combat/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="platforms/platform_combat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Sala Combates"
+font_size = 64
+outline_size = 8
+
+[node name="platform_terrain" type="StaticBody3D" parent="platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.203825, 0.25, -9.877768)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platforms/platform_terrain"]
+material_override = SubResource("Material_red")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_terrain"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="platforms/platform_terrain"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/demos/test_terrain_demo.tscn"
+platform_name = "Escenarios Terrenos"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_terrain/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="platforms/platform_terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Terrenos"
+font_size = 64
+outline_size = 8
+
+[node name="platform_interiors_csg" type="StaticBody3D" parent="platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, 0.25, -9.878)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platforms/platform_interiors_csg"]
+material_override = SubResource("Material_red")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_interiors_csg"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="platforms/platform_interiors_csg"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/demos/test_interiors_csg_demo.tscn"
+platform_name = "Interiores CSG"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_interiors_csg/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="platforms/platform_interiors_csg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Interiores CSG"
+font_size = 64
+outline_size = 8
+
+[node name="platform_interiors_techbroom" type="StaticBody3D" parent="platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 0.25, -9.878)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platforms/platform_interiors_techbroom"]
+material_override = SubResource("Material_red")
+mesh = SubResource("BoxMesh_platform")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_interiors_techbroom"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="teleport_area" type="Area3D" parent="platforms/platform_interiors_techbroom"]
+script = ExtResource("2_teleport")
+target_scene = "res://scenes/demos/test_interiors_techbroom_demo.tscn"
+platform_name = "Interiores TechBroom"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platforms/platform_interiors_techbroom/teleport_area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_teleport")
+
+[node name="Label3D" type="Label3D" parent="platforms/platform_interiors_techbroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+pixel_size = 0.01
+text = "Interiores TechBroom"
+font_size = 64
+outline_size = 8
+
+
